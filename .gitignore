@@ -4,4 +4,5 @@ __pycache__/
 .DS_Store
 *.pdf
 !examples/*.pdf
+!考選部/examples/*.pdf
 node_modules/

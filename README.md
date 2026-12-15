@@ -4,6 +4,8 @@
 
 線上版：<https://cormort.github.io/budget-pdf-parser/>
 
+另有[考選部預決算勾稽工具](https://cormort.github.io/budget-pdf-parser/%E8%80%83%E9%81%B8%E9%83%A8/)（`考選部/`）：上傳考選部單位預算、決算或考選業務基金預算、決算，檢查表內散總與表間勾稽，內建 110–116 年度範例。
+
 > **⚠ 本工具僅供輔助核對，不能取代人工審閱——一切數據以政府公佈的預算書 PDF 原文為準。**
 >
 > - **金額**取自原文，但**科目分類含大量程式推論**：編列說明的原文常未寫出會計科目名，工具以「由精到鬆」的規則鏈推斷，黃底＝推論值，務必回對原始 PDF 確認，切勿直接引用。
@@ -261,6 +263,7 @@ npm install && npm test
 ```
 index.html        主程式（單檔前端；Tab1-4 在此，Tab5 嵌入獨立工具）
 examples/         內建範例 PDF（moa-fund-115.pdf、moa-fund-116.pdf；Tab 1～3 一鍵載入；moa-fund-114-final.pdf 決算書，Tab 1～2）
+考選部/           考選部預決算勾稽工具（獨立單檔前端；examples/ 為範例 PDF，在該資料夾 npm ci 後 npm test）
 test.mjs          回歸測試（npm test；含頁首剝除的反向驗證）
 compare.mjs       對帳 before/after 驗證（vm 內跑真實 runReconcile：node compare.mjs <舊html> <新html> <pdf>）
 verify.mjs        逐（基金｜二級）金額總和不變性驗證（解析規則改動後的防退化檢查）
