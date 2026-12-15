@@ -347,7 +347,7 @@
             showMessage(ui.statusMessage, '正在讀取檔案...');
             let pdfDoc;
             try {
-                pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(await ui.fileInput.files[0].arrayBuffer()) }).promise;
+                pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(await ui.fileInput.files[0].arrayBuffer()), isEvalSupported: false }).promise;
                 const pageFrom = parseInt(document.getElementById('pageFrom').value, 10) || 0;
                 const pageTo = parseInt(document.getElementById('pageTo').value, 10) || 0;
                 const useRange = pageFrom >= 1 && pageTo >= pageFrom;
@@ -1525,7 +1525,7 @@
             try {
                 show('statusMessage', '解析中...');
                 const buf = new Uint8Array(await fi.files[0].arrayBuffer());
-                const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+                const doc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
                 let text, dres;
                 try {
                     text = _autoCleanText(await _extractNarrativeText(doc));   // 說明版
@@ -1914,7 +1914,7 @@
                 _detailSources = [];
                 for (const file of fi.files) {
                     const buf = new Uint8Array(await file.arrayBuffer());
-                    const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+                    const doc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
                     const res = await parseDetailDoc(doc, (i, n) => show('statusMessage', `${file.name}：第 ${i}/${n} 頁...`))
                         .finally(() => doc.destroy());
                     if (res.rows.length) { res.fileName = file.name; _detailSources.push(res); }
